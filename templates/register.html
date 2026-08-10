@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>रजिस्ट्रेशन - Skill Exchange</title>
+</head>
+<body>
+    <h2>नया अकाउंट बनाएं</h2>
+    <form action="/register" method="POST">
+        <input type="text" name="name" placeholder="आपका नाम" required><br><br>
+        <input type="email" name="email" placeholder="ईमेल" required><br><br>
+        <input type="password" name="password" placeholder="पासवर्ड" required><br><br>
+        <input type="text" name="teach" placeholder="आप क्या सिखा सकते हैं? (उदा. Python)" required><br><br>
+        <input type="text" name="learn" placeholder="आप क्या सीखना चाहते हैं? (उदा. HTML)" required><br><br>
+        <button type="submit">साइन अप करें</button>
+    </form>
+    <p>पहले से अकाउंट है? <a href="/login">लॉगिन करें</a></p>
+</body>
+</html>
