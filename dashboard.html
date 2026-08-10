@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>डैशबोर्ड - Skill Exchange</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .btn-request { background-color: #007bff; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; text-decoration: none; display: inline-block; }
+        .btn-request:hover { background-color: #0056b3; }
+        .btn-accept { background-color: #28a745; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+        .btn-join { background-color: #17a2b8; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 4px; text-decoration: none; display: inline-block; }
+        hr { margin: 20px 0; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h2>नमस्ते, {{ user.name }}!</h2>
+    <p>आप सिखा रहे हैं: <strong>{{ user.skill_to_teach }}</strong> | आप सीख रहे हैं: <strong>{{ user.skill_to_learn }}</strong></p>
+    <a href="/logout" style="color: red;">लॉगआउट करें</a>
+    <hr>
+
+    <h3>1. आपके लिए परफेक्ट पार्टनर्स (Matches):</h3>
+    {% if matches %}
+        <ul>
+        {% for match in matches %}
+            <li>
+                <strong>{{ match.name }}</strong> (सिखा सकते हैं: {{ match.skill_to_teach }}) —
+                <!-- यहाँ बटन को सीधे एंकर टैग के अंदर रखा गया है ताकि यह पक्का दिखे -->
+                <a href="/send_request/{{ match.id }}" class="btn-request">कनेक्शन रिक्वेस्ट भेजें</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>अभी आपकी पसंद की स्किल सिखाने वाला कोई पार्टनर नहीं मिला।</p>
+    {% endif %}
+    <hr>
+
+    <h3>2. आई हुई रिक्वेस्ट्स (Pending Requests):</h3>
+    {% if received_requests %}
+        <ul>
+        {% for req in received_requests %}
+            <li>
+                <strong>{{ req.name }}</strong> आपसे जुड़ना चाहते हैं। उपलब्धता का समय चुनें:
+                <form action="/accept_request/{{ req.request_id }}" method="POST" style="display:inline; margin-left: 10px;">
+                    <input type="date" name="date" required>
+                    <input type="time" name="time" required>
+                    <button type="submit" class="btn-accept">स्वीकार करें</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>कोई नई रिक्वेस्ट नहीं है।</p>
+    {% endif %}
+    <hr>
+
+    <h3>3. आपकी शेड्यूल्ड मीटिंग्स (Scheduled Classes):</h3>
+    {% if meetings %}
+        <ul>
+        {% for meet in meetings %}
+            <li>
+                <strong>{{ meet.partner_name }}</strong> के साथ मीटिंग दिनांक {{ meet.meeting_date }} को समय {{ meet.meeting_time }} बजे है।
+                <br><br>
+                <a href="/room/{{ meet.room_name }}" target="_blank" class="btn-join">क्लास/चैट जॉइन करें</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>अभी कोई मीटिंग शेड्यूल नहीं है।</p>
+    {% endif %}
+</body>
+</html>
